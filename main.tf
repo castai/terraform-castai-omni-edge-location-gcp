@@ -164,7 +164,7 @@ resource "castai_edge_location" "this" {
   ]
 
   control_plane      = var.control_plane
-  control_plane_mode = "SHARED"
+  control_plane_mode = var.control_plane_mode
   networking         = var.networking
   liqo               = var.liqo
 
