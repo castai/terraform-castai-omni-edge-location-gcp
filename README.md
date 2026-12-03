@@ -69,7 +69,7 @@ module "castai_gcp_edge_location" {
 
 `control_plane_mode` accepts `SHARED` (the default), `DEDICATED`, or `NATIVE`. Use `NATIVE` only on a cluster where `omni-connect`, rather than `omni-agent`, is installed and the cluster is registered as NATIVE.
 
-With NATIVE, omni-connect handles joining external machines through `OmninetJoinRequests`. The `control_plane`, `networking`, `liqo`, and `addons` settings are not used for an EdgeCluster: omit them instead of configuring k0s or Liqo for this mode. GCP service-account impersonation and network tags remain supported.
+With NATIVE, omni-connect handles joining external machines through `OmninetJoinRequests`. The `control_plane`, `networking`, `liqo`, and `addons` settings are not used for an EdgeCluster: omit them instead of configuring k0s or Liqo for this mode. Zones are discovered automatically by CAST AI. GCP service-account impersonation and network tags remain supported.
 
 See [`examples/native`](./examples/native) for a minimal configuration. Existing networks, service accounts, and the Cloud Router/NAT still must permit the required control-plane connectivity. The mode requires CAST AI provider `>= 9.24.0`. These examples validate configuration; they do not provision a VM by themselves.
 
